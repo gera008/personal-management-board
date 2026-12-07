@@ -6,6 +6,7 @@ import { nextHourTime, timeSteps } from '@/domain/dates';
 import { Icon, type IconName } from './Icon';
 
 export { Icon } from './Icon';
+export { DateField, DateRangeField, DatePickerDialog, rangeLabel } from './DatePicker';
 
 /** Bottom sheet on phones, centered dialog on larger screens. */
 export function Sheet({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
@@ -362,24 +363,3 @@ export function ColorDots({ colors, value, onChange }: { colors: readonly string
   );
 }
 
-/**
- * A date as the app writes it ("sáb 28 nov 2026"), styled like the time picker.
- * The system date picker sits invisibly on top and opens on tap. Empty shows
- * `placeholder` (or the label).
- */
-export function DateField({ label, value, min, onChange, required, placeholder }: { label: string; value: string; min?: string; onChange: (d: string) => void; required?: boolean; placeholder?: string }) {
-  return (
-    <label className={`pill relative min-w-0 cursor-pointer ${value ? 'capitalize' : 'text-muted'}`}>
-      {value ? formatDate(`${value}T00:00`, 'EEE d MMM yyyy') : (placeholder ?? label)}
-      <input
-        type="date"
-        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-        required={required}
-        min={min}
-        aria-label={label}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-      />
-    </label>
-  );
-}

@@ -151,7 +151,7 @@ export function TaskSheet({ open, onClose, task, lists, defaultListId }: { open:
         <Group>
           <div>
             <Row icon="calendar" label={t('tasks.dueDate')}>
-              <DateField label={t('tasks.dueDate')} placeholder={t('tasks.noDate')} value={f.due_date} onChange={(due_date) => setF({ ...f, due_date })} />
+              <DateField label={t('tasks.dueDate')} placeholder={t('tasks.noDate')} value={f.due_date} onChange={(due_date) => setF({ ...f, due_date })} clearable />
             </Row>
             <div className="no-scrollbar fade-x flex gap-1.5 overflow-x-auto px-4 pb-3">
               {quickDates.map((q) => (

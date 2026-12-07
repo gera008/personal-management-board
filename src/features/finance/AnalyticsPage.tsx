@@ -5,7 +5,7 @@ import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, R
 import { useProfile } from '@/lib/profile';
 import { useThemeColors } from '@/lib/themeColors';
 import { formatDate, money, pct } from '@/lib/format';
-import { Empty, Icon, Segmented, Sheet } from '@/components/ui';
+import { DateRangeField, Empty, Icon, Segmented, Sheet } from '@/components/ui';
 import { toDateKey } from '@/domain/dates';
 import {
   balanceEvolution,
@@ -170,15 +170,11 @@ export function AnalyticsPage() {
           />
         </div>
         {range === 'custom' && (
-          <div className="flex items-center gap-1">
-            <input type="date" className="input py-1" value={custom.from} onChange={(e) => setCustom({ ...custom, from: e.target.value })} aria-label={t('analytics.from')} />
-            <span className="text-muted">–</span>
-            <input type="date" className="input py-1" value={custom.to} onChange={(e) => setCustom({ ...custom, to: e.target.value })} aria-label={t('analytics.to')} />
-          </div>
+          <DateRangeField label={t('analytics.ranges.custom')} from={custom.from} to={custom.to} onChange={setCustom} />
         )}
         {range === 'week' || range === 'month' || range === 'year' ? (
           <PeriodNav label={periodLabel(range, from, to)} isCurrent={offset === 0} canGoBack={from > firstDate} onMove={(d) => setOffset(offset + d)} onReset={() => setOffset(0)} />
-        ) : (
+        ) : range === 'custom' ? null : (
           <span className="ml-auto text-xs text-muted">
             {formatDate(from, 'd MMM yyyy')} – {formatDate(addDays(to, -1), 'd MMM yyyy')}
           </span>

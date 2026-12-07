@@ -6,7 +6,7 @@ import { formatDate } from '@/lib/format';
 import { useRemove, useSave } from '@/lib/data';
 import { useProfile } from '@/lib/profile';
 import { Heatmap } from '@/components/Heatmap';
-import { ColorDots, Empty, ErrorText, Fab, Group, Icon, MonthPicker, Progress, Row, SaveBar, Segmented, Sheet, Switch, TagInput, TimeSelect, TitleInput } from '@/components/ui';
+import { ColorDots, DateField, Empty, ErrorText, Fab, Group, Icon, MonthPicker, Progress, Row, SaveBar, Segmented, Sheet, Switch, TagInput, TimeSelect, TitleInput } from '@/components/ui';
 import { toDateKey } from '@/domain/dates';
 import { canLogOn, computeStreaks, habitHeatmap, isSuccess, logMap, monthlyCompletion, weeklyCompletion } from '@/domain/habits/streaks';
 import { PALETTE, num, type Habit, type HabitFrequency } from '@/domain/types';
@@ -445,7 +445,7 @@ function HabitForm({ open, habit, onClose, position }: { open: boolean; habit?: 
 
         <Group>
           <Row icon="calendar" label={t('habits.startShort')}>
-            <input type="date" className="pill" required aria-label={t('habits.startDate')} value={f.start_date} onChange={(e) => setF({ ...f, start_date: e.target.value })} />
+            <DateField label={t('habits.startDate')} value={f.start_date} onChange={(start_date) => setF({ ...f, start_date })} />
           </Row>
           <Row icon="flag" label={t('habits.goalDays')}>
             <input type="number" inputMode="numeric" min={1} className="pill w-20" aria-label={t('habits.goalDays')} placeholder="66" value={f.goal_days} onChange={(e) => setF({ ...f, goal_days: e.target.value })} />

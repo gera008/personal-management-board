@@ -5,7 +5,7 @@ import { supabase, unwrap } from '@/lib/supabase';
 import { useInvalidate } from '@/lib/data';
 import { useProfile } from '@/lib/profile';
 import { money } from '@/lib/format';
-import { ErrorText, Group, Icon, Row, SaveBar, Segmented, Sheet, Switch } from '@/components/ui';
+import { DateField, ErrorText, Group, Icon, Row, SaveBar, Segmented, Sheet, Switch } from '@/components/ui';
 import { CURRENCIES, num, type Currency, type Transaction, type TxAdjustment, type TxType } from '@/domain/types';
 import { useAccounts, useCategories } from './hooks';
 import { AmountInput, amountValue } from './AmountInput';
@@ -292,7 +292,7 @@ export function TransactionSheet({
         <Group>
           <div>
             <Row icon="calendar" label={t('finance.date')}>
-              <input type="date" className="pill" required aria-label={t('finance.date')} value={f.occurred_at} onChange={(e) => setF({ ...f, occurred_at: e.target.value })} />
+              <DateField label={t('finance.date')} value={f.occurred_at} onChange={(occurred_at) => setF({ ...f, occurred_at })} />
             </Row>
             <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-4 pb-3">
               {quickDates.map((q) => (

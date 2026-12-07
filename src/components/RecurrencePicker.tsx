@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { weekdayOf, type Recurrence, type RecurrenceFreq } from '@shared/recurrence';
 import { formatDate } from '@/lib/format';
-import { Icon } from '@/components/ui';
+import { DateField, Icon } from '@/components/ui';
 
 const FREQS: RecurrenceFreq[] = ['daily', 'weekly', 'monthly', 'yearly'];
 
@@ -84,7 +84,7 @@ export function RecurrencePicker({ value, onChange, anchor, accent = 'calendar' 
               <option value="until">{t('recurrence.endsOn')}</option>
               <option value="count">{t('recurrence.endsAfter')}</option>
             </select>
-            {ends === 'until' && <input type="date" className="pill" min={anchor} value={value.until ?? ''} onChange={(e) => set({ until: e.target.value || anchor })} />}
+            {ends === 'until' && <DateField label={t('recurrence.endsOn')} min={anchor} value={value.until ?? anchor} onChange={(until) => set({ until: until || anchor })} />}
             {ends === 'count' && (
               <>
                 <input type="number" inputMode="numeric" min={1} max={999} className={pillInput} value={value.count ?? 1} onChange={(e) => set({ count: Math.max(1, Number(e.target.value) || 1) })} />

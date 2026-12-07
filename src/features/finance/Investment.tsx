@@ -5,7 +5,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { useRemove, useSave } from '@/lib/data';
 import { useThemeColors } from '@/lib/themeColors';
 import { dateLocale, formatDate, money } from '@/lib/format';
-import { Empty, ErrorText, Group, Icon, Row, SaveBar, Segmented, Sheet } from '@/components/ui';
+import { DateField, Empty, ErrorText, Group, Icon, Row, SaveBar, Segmented, Sheet } from '@/components/ui';
 import { toDateKey } from '@/domain/dates';
 import { currentValue, investmentHistory, isStale, periodGain, valuationChanges } from '@/domain/finance/investments';
 import { num, type Account, type AccountValuation } from '@/domain/types';
@@ -248,7 +248,7 @@ export function ValuationSheet({
         </div>
         <Group>
           <Row icon="calendar" label={t('finance.date')}>
-            <input type="date" className="pill" required max={today} aria-label={t('finance.date')} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} />
+            <DateField label={t('finance.date')} max={today} value={f.date} onChange={(date) => setF({ ...f, date })} />
           </Row>
           <Row icon="edit">
             <input className="w-full bg-transparent py-1 text-[15px] outline-none placeholder:text-muted" aria-label={t('common.notes')} placeholder={t('invest.notePlaceholder')} value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />

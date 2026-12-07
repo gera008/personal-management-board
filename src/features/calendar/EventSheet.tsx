@@ -227,7 +227,7 @@ export function EventSheet({ open, onClose, target }: { open: boolean; onClose: 
               <div key={r.label} className="flex min-h-[3.25rem] items-center gap-2 px-4 py-2">
                 <span className="w-12 shrink-0 text-[15px] text-muted">{r.label}</span>
                 <div className="flex min-w-0 flex-1 justify-end gap-2">
-                  <DateField label={r.label} min={r.min} value={r.date} onChange={(d) => d && r.onDate(d)} required />
+                  <DateField label={r.label} min={r.min} value={r.date} onChange={(d) => d && r.onDate(d)} />
                   {!f.all_day && <TimeSelect value={r.time} onChange={(v) => v && r.onTime(v)} aria-label={r.timeLabel} />}
                 </div>
               </div>

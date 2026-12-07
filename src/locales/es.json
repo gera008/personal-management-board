@@ -724,5 +724,13 @@
     "movements": "Movimientos",
     "movementsHelp": "Las aportaciones y los retiros se registran como transferencias; los dividendos, como ingresos.",
     "notePlaceholder": "Nota (opcional)"
+  },
+  "datePicker": {
+    "today": "Hoy",
+    "clear": "Borrar",
+    "apply": "Aplicar",
+    "none": "Sin fecha",
+    "pickEnd": "Elige la fecha final",
+    "jump": "Ir a una fecha"
   }
 }

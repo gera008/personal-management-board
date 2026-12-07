@@ -6,7 +6,7 @@ import { supabase, unwrap } from '@/lib/supabase';
 import { rpc, useInvalidate, useRows } from '@/lib/data';
 import { useProfile } from '@/lib/profile';
 import { formatDate, money } from '@/lib/format';
-import { Empty, ErrorText, Fab, Group, Progress, Row, SaveBar, Segmented, Sheet } from '@/components/ui';
+import { DateField, Empty, ErrorText, Fab, Group, Progress, Row, SaveBar, Segmented, Sheet } from '@/components/ui';
 import { installmentProgress, installmentTotal, lastInstallmentDate, remainingPayments, scheduleDates } from '@/domain/recurring/schedule';
 import { toDateKey } from '@/domain/dates';
 import { addMonths, startOfMonth } from 'date-fns';
@@ -369,7 +369,7 @@ export function SeriesSheet({ open, series, onClose }: { open: boolean; series?:
           </div>
           <Group>
             <Row icon="calendar" label={t('finance.date')}>
-              <input type="date" className="pill" aria-label={t('finance.date')} value={payoff.date} onChange={(e) => e.target.value && setPayoff({ ...payoff, date: e.target.value })} />
+              <DateField label={t('finance.date')} value={payoff.date} onChange={(date) => date && setPayoff({ ...payoff, date })} />
             </Row>
           </Group>
           <p className="px-1 text-xs text-muted">{t('finance.payoffHelp')}</p>
@@ -471,7 +471,7 @@ export function SeriesSheet({ open, series, onClose }: { open: boolean; series?:
               </select>
             </Row>
             <Row icon="calendar" label={t('finance.startDate')}>
-              <input type="date" className="pill" required aria-label={t('finance.startDate')} value={f.start_date} onChange={(e) => setF({ ...f, start_date: e.target.value })} />
+              <DateField label={t('finance.startDate')} value={f.start_date} onChange={(start_date) => setF({ ...f, start_date })} />
             </Row>
             {f.kind === 'installment' ? (
               <>
@@ -484,7 +484,7 @@ export function SeriesSheet({ open, series, onClose }: { open: boolean; series?:
               </>
             ) : (
               <Row icon="flag" label={t('finance.endDateOptional')}>
-                <input type="date" className="pill" aria-label={t('finance.endDateOptional')} value={f.end_date} min={f.start_date} onChange={(e) => setF({ ...f, end_date: e.target.value })} />
+                <DateField label={t('finance.endDateOptional')} placeholder={t('finance.optional')} value={f.end_date} min={f.start_date} clearable onChange={(end_date) => setF({ ...f, end_date })} />
               </Row>
             )}
           </Group>

@@ -724,5 +724,13 @@
     "movements": "Movements",
     "movementsHelp": "Record contributions and withdrawals as transfers, and dividends as income.",
     "notePlaceholder": "Note (optional)"
+  },
+  "datePicker": {
+    "today": "Today",
+    "clear": "Clear",
+    "apply": "Apply",
+    "none": "No date",
+    "pickEnd": "Pick the end date",
+    "jump": "Go to a date"
   }
 }

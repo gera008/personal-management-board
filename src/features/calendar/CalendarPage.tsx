@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { addDays, addMonths, addWeeks, isSameMonth, isSameYear, setHours, startOfDay } from 'date-fns';
 import { useProfile } from '@/lib/profile';
 import { formatDate } from '@/lib/format';
-import { Fab, Icon, Segmented } from '@/components/ui';
+import { DatePickerDialog, Fab, Icon, Segmented } from '@/components/ui';
+import { fromDateKey, toDateKey } from '@/domain/dates';
 import { daysBetween, useCalendarItems, itemsForDay, type CalItem } from './items';
 import { AgendaView, ItemCard, MonthGrid, TimeGrid, WeekStrip, monthRange, weekRange } from './views';
 import { EventSheet, type EventTarget } from './EventSheet';
@@ -59,6 +60,7 @@ export function CalendarPage() {
   const [view, setView] = useState<View>('month');
   const [cursor, setCursor] = useState(() => startOfDay(new Date()));
   const [sheet, setSheet] = useState<EventTarget | null>(null);
+  const [jump, setJump] = useState(false);
 
   const threeDays = view === 'week' && phone;
   const range =
@@ -108,7 +110,17 @@ export function CalendarPage() {
     <div>
       {/* The period is the page title: the tab bar already says this is the calendar. */}
       <header className="mb-3 flex items-center gap-2">
-        <h1 className="min-w-0 flex-1 truncate text-[24px] font-semibold leading-tight first-letter:uppercase tracking-[-0.4px] sm:text-[30px]">{title}</h1>
+        {/* Tapping the period opens a date picker to jump anywhere. */}
+        <h1 className="min-w-0 flex-1 text-[24px] font-semibold leading-tight tracking-[-0.4px] sm:text-[30px]">
+          {view === 'agenda' ? (
+            <span className="block truncate first-letter:uppercase">{title}</span>
+          ) : (
+            <button type="button" className="-ml-1 flex max-w-full items-center gap-1 rounded-xl px-1 transition hover:bg-surface" onClick={() => setJump(true)} aria-label={t('datePicker.jump')} aria-haspopup="dialog">
+              <span className="truncate first-letter:uppercase">{title}</span>
+              <Icon name="chevronDown" size={20} className="shrink-0 text-muted" />
+            </button>
+          )}
+        </h1>
         {view !== 'agenda' && (
           <>
             <button className="btn-round h-10 w-10" onClick={() => step(-1)} aria-label={t('common.previous')}>
@@ -155,6 +167,7 @@ export function CalendarPage() {
       </div>
 
       <Fab accent="ring-calendar" label={t('calendar.newEvent')} onClick={() => setSheet({ defaultStart: view === 'agenda' ? undefined : setHours(cursor, Math.max(9, new Date().getHours() + 1)) })} />
+      {jump && <DatePickerDialog label={t('datePicker.jump')} value={toDateKey(cursor)} onChange={(d) => d && setCursor(fromDateKey(d))} onClose={() => setJump(false)} />}
       <EventSheet open={!!sheet} onClose={() => setSheet(null)} target={sheet} />
     </div>
   );
